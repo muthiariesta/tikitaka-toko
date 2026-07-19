@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CategoryCard } from "@/components/home/CategoryCard";
 import { ProductCard } from "@/components/home/ProductCard";
@@ -100,33 +101,37 @@ export default function ProductsPage() {
           <SearchBar value={searchQuery} onChange={setSearchQuery} />
         </div>
 
-        <label className="flex items-center gap-3 text-sm text-dark/75">
+        <label className="flex items-center gap-3 text-sm text-dark/75 lg:justify-end">
           <span className="font-medium">Sort by</span>
-          <select
-            value={sortBy}
-            onChange={(event) => setSortBy(event.target.value as SortOption)}
-            className="rounded-pill border border-primary/15 bg-white px-4 py-2 text-sm text-dark outline-none"
-          >
-            <option value="newest">Newest</option>
-            <option value="lowest">Lowest Price</option>
-            <option value="highest">Highest Price</option>
-            <option value="rating">Highest Rating</option>
-          </select>
+          <div className="relative">
+            <select
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value as SortOption)}
+              className="appearance-none rounded-pill border border-primary/15 bg-white px-4 py-2.5 pr-10 text-sm text-dark outline-none"
+            >
+              <option value="newest">Newest</option>
+              <option value="lowest">Lowest Price</option>
+              <option value="highest">Highest Price</option>
+              <option value="rating">Highest Rating</option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-primary" size={16} />
+          </div>
         </label>
       </div>
 
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => setSelectedCategory(null)}
-            className={`rounded-pill border px-4 py-2 text-sm font-semibold transition-all ${
+            className={`inline-flex items-center gap-2 rounded-pill border px-4 py-2.5 text-sm font-semibold transition-all ${
               selectedCategory === null
                 ? "border-primary bg-primary text-white"
                 : "border-primary/15 bg-white text-dark/85 hover:border-primary/40"
             }`}
           >
-            All Categories
+            <SlidersHorizontal size={16} />
+            <span>All Categories</span>
           </button>
 
           {categories.map((category) => (

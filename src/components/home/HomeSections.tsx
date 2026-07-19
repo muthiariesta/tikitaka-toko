@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { CategoryCard } from "@/components/home/CategoryCard";
 import { ProductCard } from "@/components/home/ProductCard";
@@ -79,7 +80,8 @@ export function HomeSections() {
             href="/products"
             className="inline-flex items-center gap-2 rounded-pill border border-primary/15 bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
           >
-            View All <span aria-hidden="true">→</span>
+            <span>View All</span>
+            <ArrowRight size={16} />
           </Link>
         </div>
 
