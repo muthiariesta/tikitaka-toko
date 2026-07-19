@@ -12,7 +12,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
       <input
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Cari produk"
+        placeholder="Search products"
         className="w-full rounded-pill border border-primary/15 bg-background py-3 pl-11 pr-4 text-sm text-dark outline-none transition focus:border-primary"
       />
     </div>

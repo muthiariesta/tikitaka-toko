@@ -25,6 +25,7 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <p className="mt-4 font-display text-xl font-semibold text-primary">{product.name}</p>
+      <p className="mt-2 text-sm text-dark/70">{product.brand?.name || "Brand unavailable"}</p>
       <p className="mt-2 text-sm text-dark/70">{product.description || "Detail produk tersedia untuk pelanggan."}</p>
       <div className="mt-4 flex items-center justify-between gap-3 text-sm">
         <span className="font-semibold text-primary">Rp {product.price.toLocaleString("id-ID")}</span>

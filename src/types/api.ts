@@ -11,12 +11,29 @@ export interface Store {
   productCount?: number;
 }
 
+export interface Brand {
+  id: string | number;
+  name: string;
+  slug: string;
+  description?: string;
+  logoUrl?: string;
+  productCount?: number;
+}
+
 export interface Category {
   id: string | number;
   name: string;
   slug: string;
   description?: string;
   productCount?: number;
+}
+
+export interface Review {
+  id: string | number;
+  reviewer: string;
+  rating: number;
+  comment: string;
+  createdAt?: string;
 }
 
 export interface Product {
@@ -39,6 +56,11 @@ export interface Product {
   brandId?: string | number;
   store?: Partial<Store>;
   category?: Partial<Category>;
+  brand?: Partial<Brand>;
+}
+
+export interface ProductDetail extends Product {
+  reviews?: Review[];
 }
 
 export interface MarketplaceStats {

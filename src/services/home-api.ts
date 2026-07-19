@@ -1,4 +1,4 @@
-import type { Category, MarketplaceStats, Product, Store } from "@/types/api";
+import type { Category, MarketplaceStats, Product, ProductDetail, Store } from "@/types/api";
 import { apiFetch } from "@/lib/api";
 
 function normalizeArray<T>(payload: unknown): T[] {
@@ -36,6 +36,11 @@ export async function getCategories(): Promise<Category[]> {
 export async function getProducts(): Promise<Product[]> {
   const payload = await apiFetch<unknown>("/products");
   return normalizeArray<Product>(payload);
+}
+
+export async function getProductById(id: string): Promise<ProductDetail> {
+  const payload = await apiFetch<{ data: ProductDetail }>(`/products/${id}`);
+  return payload.data;
 }
 
 export async function getStores(): Promise<Store[]> {
