@@ -7,7 +7,7 @@ type ProductCardProps = {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link href={`/products/${product.id}`} className="block rounded-card border border-primary/10 bg-background p-4 shadow-soft transition-transform hover:-translate-y-0.5">
+    <Link href={`/products/${product.id}`} className="block rounded-card border border-primary/10 bg-[#f8f9f2] p-4 shadow-soft transition-transform hover:-translate-y-0.5">
       <div className="overflow-hidden rounded-card bg-white">
         <img src={product.imageUrl || "https://placehold.co/600x400/0C6038/ffffff?text=Tikitaka"} alt={product.name} className="h-44 w-full object-cover" />
       </div>

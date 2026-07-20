@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-primary/20 bg-[#cddbaf]">
+    <footer className="border-t border-primary/20 bg-[#f1f5e3]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 md:grid-cols-3 md:px-6 lg:px-8">
         <div>
           <p className="font-display text-2xl font-semibold text-primary">Tikitaka Toko</p>

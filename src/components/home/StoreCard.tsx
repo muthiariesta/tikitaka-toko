@@ -1,12 +1,13 @@
-import type { Store } from "@/types/api";
+import { Store } from "lucide-react";
+import type { Store as StoreType } from "@/types/api";
 
 type StoreCardProps = {
-  store: Store;
+  store: StoreType;
 };
 
 export function StoreCard({ store }: StoreCardProps) {
   return (
-    <article className="rounded-card border border-primary/10 bg-white p-4 shadow-soft transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-elevated">
+    <article className="rounded-card border border-primary/10 bg-[#f8f9f2] p-4 shadow-soft transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-elevated">
       <div className="flex items-center gap-3">
         {store.logoUrl ? (
           <img
@@ -17,10 +18,11 @@ export function StoreCard({ store }: StoreCardProps) {
               event.currentTarget.style.display = "none";
             }}
           />
-        ) : null}
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
-          <span className="text-lg font-semibold">{store.name.charAt(0)}</span>
-        </div>
+        ) : (
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <Store size={18} />
+          </div>
+        )}
         <div>
           <p className="font-display text-xl font-semibold text-primary">{store.name}</p>
           <p className="text-sm text-dark/70">{store.city || "City unavailable"}</p>
